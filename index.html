@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sameer Hussain | Software Developer Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#050810',
+                        darkCard: 'rgba(255, 255, 255, 0.03)',
+                        accentRed: '#f43f5e',
+                        accentBlue: '#38bdf8'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050810;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism & Soft Glowing Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2),
+                0 0 15px rgba(56, 189, 248, 0.1) inset;
+        }
+
+        /* Project Card Image Hover */
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-img-wrapper {
+            overflow: hidden;
+            border-radius: 1rem 1rem 0 0;
+        }
+
+        .project-img {
+            transition: transform 0.5s ease;
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050810;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Navigation active state styling */
+        .nav-link.active-link {
+            color: #f43f5e;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-accentBlue selection:text-darkBg">
+
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-24">
+                <a href="#" class="text-3xl font-bold tracking-tighter text-white">
+                    S<span class="text-accentRed">am</span>eer.
+                </a>
+
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-white transition font-medium text-sm tracking-wide active-link">Home</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-white transition font-medium text-sm tracking-wide">About</a>
+                    <a href="#skills" class="nav-link text-gray-300 hover:text-white transition font-medium text-sm tracking-wide">Skills</a>
+                    <a href="#training" class="nav-link text-gray-300 hover:text-white transition font-medium text-sm tracking-wide">Training</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-white transition font-medium text-sm tracking-wide">Projects</a>
+                    <a href="#contact" class="nav-link text-gray-300 hover:text-white transition font-medium text-sm tracking-wide">Contact</a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[#050810]/95 backdrop-blur-lg absolute top-24 left-0 w-full border-b border-white/10 shadow-2xl">
+            <div class="px-6 py-4 space-y-4 flex flex-col">
+                <a href="#home" class="mobile-link text-gray-300 hover:text-accentRed transition font-medium">Home</a>
+                <a href="#about" class="mobile-link text-gray-300 hover:text-accentRed transition font-medium">About</a>
+                <a href="#skills" class="mobile-link text-gray-300 hover:text-accentRed transition font-medium">Skills</a>
+                <a href="#training" class="mobile-link text-gray-300 hover:text-accentRed transition font-medium">Training</a>
+                <a href="#projects" class="mobile-link text-gray-300 hover:text-accentRed transition font-medium">Projects</a>
+                <a href="#contact" class="mobile-link text-gray-300 hover:text-accentRed transition font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 lg:px-12 relative overflow-hidden text-center">
+            <div class="absolute top-1/4 -left-32 w-96 h-96 bg-accentRed/10 rounded-full blur-[100px] -z-10"></div>
+            <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-accentBlue/10 rounded-full blur-[100px] -z-10"></div>
+
+            <div class="max-w-4xl mx-auto w-full flex flex-col items-center reveal">
+                <p class="text-xl md:text-2xl text-gray-400 font-medium mb-4 tracking-wide">Software Developer & AI Enthusiast</p>
+                <h1 class="text-5xl md:text-7xl font-bold text-white leading-tight mb-4">
+                    Hi, I'm <span class="text-accentRed">Sameer Hussain</span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-2xl leading-relaxed">
+                    I develop robust software applications and AI-driven solutions, focusing on Python, Data Structures, and building efficient computational systems.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center">
+                    <a href="#contact"
+                        class="bg-accentRed hover:bg-rose-600 text-white px-8 py-3.5 rounded-full font-medium transition duration-300 flex items-center gap-2 shadow-lg shadow-accentRed/20 hover:shadow-accentRed/40 transform hover:-translate-y-1">
+                        Contact Me
+                    </a>
+                    <a href="https://github.com/sameer-hus" target="_blank"
+                        class="bg-transparent border border-white/20 hover:border-white text-white px-8 py-3.5 rounded-full font-medium transition duration-300 flex items-center gap-2 transform hover:-translate-y-1">
+                        View GitHub <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+
+                <div class="mt-12 flex gap-5 text-gray-400 justify-center">
+                    <a href="https://github.com/sameer-hus" target="_blank" class="hover:text-accentBlue transition text-2xl"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/sameerhsn301/" target="_blank" class="hover:text-accentBlue transition text-2xl"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 px-6 lg:px-12 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">About <span class="text-accentBlue">Me</span></h2>
+                    <div class="w-20 h-1 bg-accentRed mx-auto rounded-full"></div>
+                </div>
+
+                <div class="glass-card p-8 md:p-12 reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                        <div class="lg:col-span-2 space-y-6 text-gray-300 leading-relaxed text-lg">
+                            <p>
+                                I am a Computer Science and Engineering student at Lovely Professional University with a strong foundation in software development, data structures, and machine learning models. I enjoy turning logical challenges into functional, real-world solutions.
+                            </p>
+                            <p>
+                                My technical journey involves active engagement in building Python-based applications, AI recommendation workflows, and complex simulators. I am constantly refining my logical thinking and debugging abilities through consistent coding and hands-on projects.
+                            </p>
+                            <p>
+                                Always eager to learn, I am currently expanding my knowledge in modern frameworks and Generative AI, preparing myself to contribute effectively to cutting-edge software engineering roles.
+                            </p>
+                        </div>
+                        <div class="flex flex-col justify-center space-y-6 bg-white/5 p-6 rounded-2xl border border-white/10">
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Focus Area</h4>
+                                <p class="text-accentBlue">Software Development, Python & AI</p>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Degree</h4>
+                                <p class="text-gray-400">B.Tech in Computer Science & Engineering</p>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Location</h4>
+                                <p class="text-gray-400">Punjab, India</p>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold mb-1">Status</h4>
+                                <p class="text-green-400 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Open to Roles</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 px-6 lg:px-12 bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Core <span class="text-accentBlue">Skills</span></h2>
+                    <div class="w-20 h-1 bg-accentRed mx-auto rounded-full"></div>
+                </div>
+
+                <div class="space-y-10">
+                    <div class="reveal">
+                        <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+                            <i class="fa-solid fa-laptop-code text-2xl text-accentBlue"></i>
+                            <h3 class="text-xl font-bold text-white">Technical Skills</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            
+                            <div class="glass-card p-5 flex flex-col h-full hover:border-accentBlue/30 hover:-translate-y-1">
+                                <h4 class="text-sm font-semibold text-gray-300 mb-4">Languages</h4>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-python text-blue-400 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Python</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-java text-orange-400 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Java</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-cuttlefish text-blue-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">C++</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <span class="text-xs font-medium text-white">C</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-card p-5 flex flex-col h-full hover:border-accentBlue/30 hover:-translate-y-1 lg:col-span-2">
+                                <h4 class="text-sm font-semibold text-gray-300 mb-4">Frameworks & Libraries</h4>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-html5 text-orange-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">HTML</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-css3-alt text-blue-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">CSS</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-bootstrap text-purple-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Bootstrap</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-chart-line text-blue-300 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">NumPy</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-table text-green-300 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Pandas</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-chart-pie text-orange-300 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Matplotlib</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-brain text-yellow-400 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Scikit-Learn</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-card p-5 flex flex-col h-full hover:border-accentBlue/30 hover:-translate-y-1 lg:col-span-3">
+                                <h4 class="text-sm font-semibold text-gray-300 mb-4">Tools & Platforms</h4>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-database text-sky-400 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">MySQL</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-git-alt text-orange-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Git/GitHub</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-book text-orange-300 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">Jupyter Notebook</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-solid fa-code text-blue-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">VS Code</span>
+                                    </div>
+                                    <div class="bg-white/5 border border-white/10 px-3 py-1.5 rounded flex items-center gap-2 hover:bg-white/10 transition cursor-default">
+                                        <i class="fa-brands fa-hackerrank text-green-500 text-sm"></i>
+                                        <span class="text-xs font-medium text-white">HackerRank</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3 mt-4">
+                            <i class="fa-solid fa-people-arrows text-2xl text-accentRed"></i>
+                            <h3 class="text-xl font-bold text-white">Soft Skills</h3>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                            <div class="glass-card p-4 flex flex-col items-center justify-center gap-3 group hover:border-accentRed/40 transition text-center">
+                                <i class="fa-solid fa-brain text-lg text-accentRed group-hover:scale-110 transition"></i>
+                                <span class="text-sm font-medium text-white">Logic Building</span>
+                            </div>
+                            <div class="glass-card p-4 flex flex-col items-center justify-center gap-3 group hover:border-accentRed/40 transition text-center">
+                                <i class="fa-solid fa-puzzle-piece text-lg text-accentRed group-hover:scale-110 transition"></i>
+                                <span class="text-sm font-medium text-white">Problem-Solving</span>
+                            </div>
+                            <div class="glass-card p-4 flex flex-col items-center justify-center gap-3 group hover:border-accentRed/40 transition text-center">
+                                <i class="fa-regular fa-clock text-lg text-accentRed group-hover:scale-110 transition"></i>
+                                <span class="text-sm font-medium text-white">Time Management</span>
+                            </div>
+                            <div class="glass-card p-4 flex flex-col items-center justify-center gap-3 group hover:border-accentRed/40 transition text-center">
+                                <i class="fa-solid fa-users text-lg text-accentRed group-hover:scale-110 transition"></i>
+                                <span class="text-sm font-medium text-white">Team Player</span>
+                            </div>
+                            <div class="glass-card p-4 flex flex-col items-center justify-center gap-3 group hover:border-accentRed/40 transition text-center">
+                                <i class="fa-solid fa-shuffle text-lg text-accentRed group-hover:scale-110 transition"></i>
+                                <span class="text-sm font-medium text-white">Adaptability</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="training" class="py-24 px-6 lg:px-12 relative">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">My <span class="text-accentBlue">Training</span></h2>
+                    <div class="w-20 h-1 bg-accentRed mx-auto rounded-full"></div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="glass-card p-8 reveal border-l-4 border-l-accentBlue relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-accentBlue/5 rounded-bl-full -z-10"></div>
+                        <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">JAVA (DSA) Training</h3>
+                                <p class="text-accentBlue text-lg font-medium">Lovely Professional University</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-2">
+                                <div class="bg-white/10 px-4 py-1.5 rounded-full text-sm text-gray-300 w-max">
+                                    Aug 2025
+                                </div>
+                                <a href="https://drive.google.com/file/d/1cHCQOcIVuXZqqNT6VNBmK9nX5ve_5PG4/view" target="_blank" class="text-xs text-accentBlue hover:underline flex items-center gap-1">
+                                    View Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <ul class="list-disc list-inside text-gray-400 space-y-2 ml-2">
+                            <li>Completed structured training in Java and Data Structures, gaining practical understanding of arrays, linked lists, stacks, queues, trees, and graphs.</li>
+                            <li>Practiced implementing key algorithms such as sorting, searching, recursion, and dynamic programming, along with basic complexity analysis.</li>
+                            <li>Built multiple coding exercises and small projects that improved logical thinking, debugging ability, and overall problem-solving skills.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 px-6 lg:px-12 bg-white/[0.01]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Featured <span class="text-accentBlue">Projects</span></h2>
+                    <div class="w-20 h-1 bg-accentRed mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto reveal">
+
+                    <div class="glass-card project-card flex flex-col h-full group">
+                        <div class="project-img-wrapper h-48 relative bg-gray-800 flex items-center justify-center">
+                            <i class="fa-solid fa-hands-asl-interpreting text-6xl text-gray-600 group-hover:scale-110 transition duration-500"></i>
+                            <div class="absolute inset-0 bg-darkBg/50 group-hover:bg-transparent transition duration-300"></div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-white">American Standard Sign Language Interpreter</h3>
+                                <span class="bg-accentBlue/20 text-accentBlue text-[10px] px-2 py-1 rounded-full whitespace-nowrap ml-2">Jul 2025</span>
+                            </div>
+                            <p class="text-gray-400 mb-6 text-sm leading-relaxed flex-grow">
+                                Built a real-time ASL interpreter using Python, OpenCV, and MediaPipe to capture live video and detect hand landmarks. Trained a TensorFlow model for accurate gesture classification and integrated an AI-driven recommendation workflow (Surprise SVD) aligned with user mood patterns.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-[10px] font-medium px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">Python</span>
+                                <span class="text-[10px] font-medium px-2 py-1 bg-blue-500/20 text-blue-400 rounded">OpenCV</span>
+                                <span class="text-[10px] font-medium px-2 py-1 bg-purple-500/20 text-purple-400 rounded">React.js</span>
+                                <span class="text-[10px] font-medium px-2 py-1 bg-green-500/20 text-green-400 rounded">Surprise SVD</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+                                <a href="https://github.com/sameer-hus/Real-Time-ASL-Gesture-Recognition" target="_blank" class="text-gray-300 hover:text-accentBlue transition text-sm flex items-center gap-2">
+                                    <i class="fa-brands fa-github text-base"></i> View Repository
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card project-card flex flex-col h-full group">
+                        <div class="project-img-wrapper h-48 relative bg-gray-800 flex items-center justify-center">
+                            <i class="fa-solid fa-microchip text-6xl text-gray-600 group-hover:scale-110 transition duration-500"></i>
+                            <div class="absolute inset-0 bg-darkBg/50 group-hover:bg-transparent transition duration-300"></div>
+                        </div>
+                        <div class="p-5 flex flex-col flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-white">CPU Scheduling Simulator</h3>
+                                <span class="bg-accentBlue/20 text-accentBlue text-[10px] px-2 py-1 rounded-full whitespace-nowrap ml-2">Apr 2025</span>
+                            </div>
+                            <p class="text-gray-400 mb-6 text-sm leading-relaxed flex-grow">
+                                Developed a GUI-based simulator using PyQt5 that implements major scheduling algorithms (FCFS, SJF, Round Robin, Priority). Improved scheduling visualization efficiency by enabling real-time Gantt chart rendering and automated process metric computation (CT, TAT, WT).
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-[10px] font-medium px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded">Python</span>
+                                <span class="text-[10px] font-medium px-2 py-1 bg-orange-500/20 text-orange-400 rounded">PyQt5</span>
+                                <span class="text-[10px] font-medium px-2 py-1 bg-blue-500/20 text-blue-400 rounded">Matplotlib</span>
+                                <span class="text-[10px] font-medium px-2 py-1 bg-gray-500/20 text-gray-300 rounded">OOP</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto pt-4 border-t border-white/10">
+                                <a href="https://github.com/sameer-hus/cpu_scheduler" target="_blank" class="text-gray-300 hover:text-accentBlue transition text-sm flex items-center gap-2">
+                                    <i class="fa-brands fa-github text-base"></i> View Repository
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 px-6 lg:px-12 relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 flex items-center justify-center gap-4">
+                        <i class="fa-solid fa-certificate text-accentBlue"></i> Certifications
+                    </h2>
+                    <div class="w-20 h-1 bg-accentBlue mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal max-w-5xl mx-auto">
+
+                    <div class="glass-card relative p-5 flex flex-col gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-purple-500/20 p-3 rounded-lg text-purple-400 shrink-0">
+                                <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Mastering Generative AI & ChatGPT</h4>
+                                <p class="text-sm text-gray-400">Udemy • Aug 2025</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-60 md:h-72 rounded-lg overflow-hidden border border-white/10 bg-darkBg/50 relative">
+                            <iframe src="https://drive.google.com/file/d/1kJah8gELf1zeyg6WMOlNAW0js3qbNGBk/preview"
+                                class="absolute top-0 left-0 w-full h-full border-0"></iframe>
+                        </div>
+                        <div class="flex justify-end pt-2">
+                            <a href="https://drive.google.com/file/d/1kJah8gELf1zeyg6WMOlNAW0js3qbNGBk/view" target="_blank" class="text-sm text-accentBlue hover:underline flex items-center gap-2">
+                                View Credential <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card relative p-5 flex flex-col gap-4 hover:-translate-y-1 transition-transform">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-purple-500/20 p-3 rounded-lg text-purple-400 shrink-0">
+                                <i class="fa-solid fa-robot text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Build Generative AI Using No-Code Tools</h4>
+                                <p class="text-sm text-gray-400">Udemy • Sep 2024</p>
+                            </div>
+                        </div>
+                        <div class="w-full h-60 md:h-72 rounded-lg overflow-hidden border border-white/10 bg-darkBg/50 relative">
+                            <iframe src="https://drive.google.com/file/d/1yb-yLlKWf0mGJV6-bcSGLvN1ZxXcvOj2/preview"
+                                class="absolute top-0 left-0 w-full h-full border-0"></iframe>
+                        </div>
+                        <div class="flex justify-end pt-2">
+                            <a href="https://drive.google.com/file/d/1yb-yLlKWf0mGJV6-bcSGLvN1ZxXcvOj2/view" target="_blank" class="text-sm text-accentBlue hover:underline flex items-center gap-2">
+                                View Credential <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card relative p-5 flex flex-col gap-4 hover:-translate-y-1 transition-transform lg:col-span-2 max-w-2xl mx-auto w-full">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-blue-500/20 p-3 rounded-lg text-blue-400 shrink-0">
+                                <i class="fa-solid fa-shield-halved text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Cybersecurity Fundamentals</h4>
+                                <p class="text-sm text-gray-400">Infosys Springboard • Feb 2024</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 px-6 lg:px-12 bg-white/[0.01]">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Education</h2>
+                    <div class="w-20 h-1 bg-accentBlue mx-auto rounded-full"></div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="glass-card p-8 reveal flex flex-col md:flex-row items-center gap-8">
+                        <div class="bg-white/5 p-6 rounded-full border border-white/10 hidden md:block">
+                            <i class="fa-solid fa-graduation-cap text-5xl text-accentBlue"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Bachelor of Technology – Computer Science and Engineering</h3>
+                            <p class="text-accentRed font-medium text-lg mb-2">Lovely Professional University</p>
+                            <p class="text-gray-400 mb-1"><i class="fa-regular fa-calendar mr-2"></i> Aug 2023 – Present</p>
+                            <p class="text-gray-400 mb-1"><i class="fa-solid fa-location-dot mr-2"></i> Phagwara, Punjab</p>
+                            <p class="text-gray-300 mt-2">CGPA: <span class="text-white font-semibold">6.7</span></p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 reveal flex flex-col md:flex-row items-center gap-8">
+                        <div class="bg-white/5 p-6 rounded-full border border-white/10 hidden md:block">
+                            <i class="fa-solid fa-school text-5xl text-accentBlue"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Intermediate</h3>
+                            <p class="text-accentRed font-medium text-lg mb-2">Kendriya Vidhyalaya</p>
+                            <p class="text-gray-400 mb-1"><i class="fa-regular fa-calendar mr-2"></i> Apr 2021 – Mar 2022</p>
+                            <p class="text-gray-400 mb-1"><i class="fa-solid fa-location-dot mr-2"></i> Zirakpur, Punjab</p>
+                            <p class="text-gray-300 mt-2">Percentage: <span class="text-white font-semibold">67%</span></p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 reveal flex flex-col md:flex-row items-center gap-8">
+                        <div class="bg-white/5 p-6 rounded-full border border-white/10 hidden md:block">
+                            <i class="fa-solid fa-book text-5xl text-accentBlue"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-1">Matriculation</h3>
+                            <p class="text-accentRed font-medium text-lg mb-2">Kendriya Vidhyalaya</p>
+                            <p class="text-gray-400 mb-1"><i class="fa-regular fa-calendar mr-2"></i> Apr 2019 – Mar 2020</p>
+                            <p class="text-gray-400 mb-1"><i class="fa-solid fa-location-dot mr-2"></i> Zirakpur, Punjab</p>
+                            <p class="text-gray-300 mt-2">Percentage: <span class="text-white font-semibold">82%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 px-6 lg:px-12 relative overflow-hidden">
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accentBlue/10 rounded-full blur-[120px] -z-10"></div>
+            
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Get In <span class="text-accentRed">Touch</span></h2>
+                    <div class="w-20 h-1 bg-accentBlue mx-auto rounded-full"></div>
+                    <p class="text-gray-400 mt-6 max-w-2xl mx-auto">Feel free to reach out for collaborations, projects, or just a quick chat.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 reveal">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="glass-card p-6 flex items-start gap-4 hover:border-accentBlue/50 transition">
+                            <div class="w-12 h-12 bg-accentBlue/20 rounded-full flex items-center justify-center text-accentBlue shrink-0">
+                                <i class="fa-solid fa-envelope text-xl"></i>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <h4 class="text-white font-medium">Email Me</h4>
+                                <a href="mailto:sameerhsn301@gmail.com" class="text-gray-400 hover:text-white transition break-all">sameerhsn301@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6 flex items-start gap-4 hover:border-accentRed/50 transition">
+                            <div class="w-12 h-12 bg-accentRed/20 rounded-full flex items-center justify-center text-accentRed shrink-0">
+                                <i class="fa-solid fa-phone text-xl"></i>
+                            </div>
+                            <div class="flex flex-col gap-1">
+                                <h4 class="text-white font-medium">Call Me</h4>
+                                <a href="tel:+918437276985" class="text-gray-400 hover:text-white transition">+91 843 727 6985</a>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h4 class="text-white font-medium mb-4">Social Profiles</h4>
+                            <div class="flex gap-4">
+                                <a href="https://www.linkedin.com/in/sameerhsn301/" target="_blank" class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-accentBlue/20 hover:border-accentBlue/50 transition duration-300">
+                                    <i class="fa-brands fa-linkedin-in text-xl"></i>
+                                </a>
+                                <a href="https://github.com/sameer-hus" target="_blank" class="w-12 h-12 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/20 hover:border-white/50 transition duration-300">
+                                    <i class="fa-brands fa-github text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <form action="#" method="POST" class="glass-card p-8 space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label for="name" class="text-sm text-gray-400 font-medium">Your Name</label>
+                                    <input type="text" name="name" id="name" required class="w-full bg-darkBg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition placeholder-gray-600" placeholder="John Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="email" class="text-sm text-gray-400 font-medium">Your Email</label>
+                                    <input type="email" name="email" id="email" required class="w-full bg-darkBg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition placeholder-gray-600" placeholder="john@example.com">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label for="subject" class="text-sm text-gray-400 font-medium">Subject</label>
+                                <input type="text" name="subject" id="subject" required class="w-full bg-darkBg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition placeholder-gray-600" placeholder="Project Inquiry">
+                            </div>
+                            <div class="space-y-2">
+                                <label for="message" class="text-sm text-gray-400 font-medium">Message</label>
+                                <textarea name="message" id="message" rows="5" required class="w-full bg-darkBg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accentBlue focus:ring-1 focus:ring-accentBlue transition placeholder-gray-600 resize-none" placeholder="Hello, I'd like to talk about..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-accentBlue hover:bg-sky-500 text-darkBg font-bold py-4 rounded-lg transition duration-300 flex items-center justify-center gap-2">
+                                Send Message <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/10 py-8 bg-darkBg">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">© 2026 Sameer Hussain. All rights reserved.</p>
+            <div class="text-3xl font-bold tracking-tighter text-white opacity-50">
+                S<span class="text-accentRed">am</span>eer.
+            </div>
+            <p class="text-gray-500 text-sm">Designed & Built with <i class="fa-solid fa-heart text-accentRed mx-1"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const icon = btn.querySelector('i');
+
+            function toggleMenu() {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            }
+
+            btn.addEventListener('click', toggleMenu);
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!menu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+
+            // Scroll Reveal Animations
+            const reveals = document.querySelectorAll('.reveal');
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                });
+            }, revealOptions);
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+
+            // Navbar Background on Scroll & Active Links
+            const navbar = document.getElementById('navbar');
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-[#050810]/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.remove('bg-[#050810]/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/10');
+                    navbar.classList.add('py-4');
+                }
+
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active-link', 'text-white');
+                    link.classList.add('text-gray-300');
+                    if (link.getAttribute('href').includes(current) && current !== '') {
+                        link.classList.add('active-link');
+                        link.classList.remove('text-gray-300');
+                    }
+                });
+            });
+
+            window.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
